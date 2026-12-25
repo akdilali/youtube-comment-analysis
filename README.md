@@ -1,32 +1,26 @@
-# Youtube-Comment-Analysis
+# YouTube Comment Analysis
 
-The purpose of this project is to analyze the comments of YouTube videos.
+A Streamlit app that downloads the comments of a YouTube video and analyses them.
 
-## Application
-+ Web application link: [youtube-comment-analysis](https://youtube-comment-analysis.streamlit.app/)
-+ Open web application and paste youtube link and click start to analysis
+**Live app:** https://youtube-comment-analysis.streamlit.app/
 
-## Running on local
-+ On Windows
-`python -m venv venv`
-`.\venv\Scripts\activate`
+## What it does
 
-+ On macOS/Linux
-`python3 -m venv venv`
-`source venv/bin/activate`
+1. Takes a YouTube video link.
+2. Downloads the video's comments with `youtube-comment-downloader`.
+3. Cleans the text (lowercasing, removing non-letter characters and English stop words with NLTK).
+4. Runs sentiment analysis on the comments with `pysentimiento`.
+5. Shows the results in a dashboard with Plotly charts, including the most frequent words and comment lengths.
 
-+ Download used libraries
-`pip install -r requirements.txt`
+## Run locally
 
-+ To run application on terminal
-`streamlit run app.py`
+```bash
+python3 -m venv venv
+source venv/bin/activate        # Windows: .\venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
 
+## Built with
 
-## Utilized resources
-To scrape Youtube comments:
-[youtube comment downloader](https://github.com/egbertbouman/youtube-comment-downloader)
-
-ML library used in the project:
-[pysentimiento](https://github.com/pysentimiento/pysentimiento)
-
-
+Python, Streamlit, pandas, Plotly, NLTK, pysentimiento, youtube-comment-downloader
