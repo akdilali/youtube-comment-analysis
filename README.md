@@ -14,8 +14,10 @@ A Streamlit app that downloads the comments of a YouTube video and analyses them
 
 ## Run locally
 
+Use Python 3.11. The versions pinned in `requirements.txt` do not install on newer Python versions.
+
 ```bash
-python3 -m venv venv
+python3.11 -m venv venv
 source venv/bin/activate        # Windows: .\venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
@@ -26,9 +28,11 @@ streamlit run app.py
 The text cleaning and word counting live in `processing.py` and are covered by unit tests, which also run on GitHub Actions.
 
 ```bash
-pip install pandas nltk pytest
+pip install $(grep -E '^(pandas|numpy|nltk)==' requirements.txt) pytest
 python -m pytest
 ```
+
+This installs only the packages the tests import, at the versions pinned in `requirements.txt`.
 
 ## Built with
 
