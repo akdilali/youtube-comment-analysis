@@ -21,6 +21,15 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## Tests
+
+The text cleaning and word counting live in `processing.py` and are covered by unit tests, which also run on GitHub Actions.
+
+```bash
+pip install pandas nltk pytest
+python -m pytest
+```
+
 ## Built with
 
 Python, Streamlit, pandas, Plotly, NLTK, pysentimiento, youtube-comment-downloader
